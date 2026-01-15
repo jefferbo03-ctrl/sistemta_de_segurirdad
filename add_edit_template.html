@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 style="margin-bottom: 20px; color: #2d3748;">
+    {% if person %}Editar Persona{% else %}Añadir Nueva Persona{% endif %}
+</h2>
+
+<div style="max-width: 800px; margin: 0 auto;">
+    <form method="POST" style="background: #f7fafc; padding: 30px; border-radius: 10px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" value="{{ person.nombre if person else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="apellido">Apellido *</label>
+                <input type="text" id="apellido" name="apellido" value="{{ person.apellido if person else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="especializacion">Especialización *</label>
+                <input type="text" id="especializacion" name="especializacion" 
+                       value="{{ person.especializacion if person else '' }}" 
+                       placeholder="Ej: Vigilante, Ciberseguridad, etc." required>
+            </div>
+
+            <div class="form-group">
+                <label for="escuela">Escuela</label>
+                <input type="text" id="escuela" name="escuela" value="{{ person.escuela if person else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="fecha_expedicion">Fecha de Expedición</label>
+                <input type="date" id="fecha_expedicion" name="fecha_expedicion" 
+                       value="{{ person.fecha_expedicion if person else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="fecha_vencimiento">Fecha de Vencimiento *</label>
+                <input type="date" id="fecha_vencimiento" name="fecha_vencimiento" 
+                       value="{{ person.fecha_vencimiento if person else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" name="empresa" value="{{ person.empresa if person else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{ person.email if person else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="celular">Celular</label>
+                <input type="tel" id="celular" name="celular" 
+                       value="{{ person.celular if person else '' }}"
+                       placeholder="+57 300 123 4567">
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; display: flex; gap: 10px; justify-content: flex-end;">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-success">
+                {% if person %}💾 Guardar Cambios{% else %}✅ Crear Persona{% endif %}
+            </button>
+        </div>
+    </form>
+
+    <div style="margin-top: 20px; padding: 15px; background: #bee3f8; border-left: 4px solid #3182ce; border-radius: 5px;">
+        <p style="color: #2c5282; font-size: 14px;">
+            <strong>Nota:</strong> Los campos marcados con (*) son obligatorios. 
+            Las fechas deben estar en formato YYYY-MM-DD o dd/mm/yyyy.
+        </p>
+    </div>
+</div>
+{% endblock %}
